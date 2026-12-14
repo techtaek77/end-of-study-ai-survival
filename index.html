@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 시대에 어떻게 생존해야 할까 — 《공부의 종말》 14계명에서 추린 현실 생존법 4가지</title>
+  <meta name="description" content="2026년 11월 출간된 《공부의 종말》을 완독하고, AI가 초고지능을 공짜로 뿌리는 시대에 살아남는 14계명 중 가장 핵심적인 4가지 방향(배우는 법을 배워라, 인지적 포기 거부, 성과로 증명, 실제적인 존재)을 쉽게 풀어봅니다." />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #FFFDF7; --card: #FFFFFF; --ink: #1E2430; --muted: #5A6475; --border: #E6DFD1;
+      --accent: #E85D4A; --accent-soft: #FFF0ED; --teal: #0F9D9A; --teal-soft: #E9FBF9;
+      --amber: #D9822B; --amber-soft: #FFF6E8; --green: #169C63; --green-soft: #EAF9F2;
+      --blue: #2F6FED; --blue-soft: #EEF4FF;
+      --shadow: 0 10px 30px rgba(30, 36, 48, 0.06); --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; word-break: keep-all; overflow-wrap: anywhere;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.78; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 36px 20px 96px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { padding: 5px 13px; border-radius: 999px; font-size: 13px; font-weight: 700; border: 1.5px solid var(--border); background: var(--card); }
+    .badge.amber { background: var(--amber-soft); border-color: #F5D5A7; color: #9A5512; }
+    .badge.teal { background: var(--teal-soft); border-color: #AEEBE6; color: #0B6E6C; }
+    .badge.accent { background: var(--accent-soft); border-color: #F6C2B9; color: #B83322; }
+    h1 { font-size: clamp(25px, 4.1vw, 36px); line-height: 1.3; margin: 0 0 14px; letter-spacing: -0.025em; }
+    .subtitle { font-size: 17px; color: var(--muted); margin: 0 0 24px; }
+    .card { background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 26px; box-shadow: var(--shadow); }
+    .tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 999px; background: var(--teal-soft); color: #0B6E6C; margin-bottom: 10px; }
+    .tag.accent { background: var(--accent-soft); color: #C0392B; }
+    .tag.amber { background: var(--amber-soft); color: #9A5512; }
+    .tag.green { background: var(--green-soft); color: #0D7A4B; }
+    h2 { font-size: clamp(21px, 3vw, 26px); line-height: 1.35; margin: 0 0 14px; letter-spacing: -0.02em; }
+    h3 { font-size: 18px; margin: 22px 0 8px; }
+    p { margin: 0 0 14px; } p:last-child { margin-bottom: 0; }
+    .tldr { background: linear-gradient(135deg, #FFF0ED 0%, #FFFDF7 100%); border: 1.5px solid #F6C2B9; border-radius: 18px; padding: 20px 22px; margin: 0 0 24px; }
+    .tldr-label { font-size: 12px; font-weight: 800; color: #B83322; letter-spacing: 0.05em; margin-bottom: 6px; }
+    .tldr ul { margin: 6px 0 0; padding-left: 20px; } .tldr li { margin: 6px 0; }
+    .comic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0 22px; }
+    .comic-grid figure { margin: 0; }
+    figure { margin: 18px 0 20px; border-radius: 18px; overflow: hidden; border: 1.5px solid var(--border); background: #FAF7F0; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 14px; border-top: 1px solid var(--border); }
+    .callout { background: #FAF7F0; border-left: 4px solid var(--amber); border-radius: 0 14px 14px 0; padding: 15px 18px; margin: 16px 0; font-size: 15px; }
+    .callout.teal { background: var(--teal-soft); border-left-color: var(--teal); }
+    .callout.accent { background: var(--accent-soft); border-left-color: var(--accent); }
+    .quote-box { background: #FAF7F0; border: 1.5px solid var(--border); border-radius: 16px; padding: 16px 20px; margin: 16px 0; font-size: 15px; }
+    .quote-box .q-title { font-size: 12.5px; font-weight: 800; color: #9A5512; margin-bottom: 4px; }
+    .chat-scene { background: #FAF7F0; border: 1.5px solid var(--border); border-radius: 16px; padding: 16px 18px; margin: 16px 0; display: grid; gap: 10px; font-size: 14.5px; }
+    .bubble { background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
+    .bubble.me { background: var(--accent-soft); border-color: #F6C2B9; }
+    .table-wrap { overflow-x: auto; margin: 16px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 520px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 11px 12px; text-align: left; vertical-align: top; }
+    th { background: #FAF7F0; font-weight: 800; }
+    tr.highlight td { background: var(--teal-soft); font-weight: 700; }
+    .rule-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0; }
+    .rule-item { background: #FAF7F0; border: 1.5px solid var(--border); border-radius: 16px; padding: 18px; }
+    .rule-num { font-size: 12px; font-weight: 800; color: #0B6E6C; letter-spacing: 0.04em; margin-bottom: 4px; }
+    .rule-title { font-size: 17px; font-weight: 800; margin: 0 0 8px; }
+    .quiz-box { background: #FAF7F0; border: 1.5px solid var(--border); border-radius: 18px; padding: 22px; margin: 16px 0; }
+    .quiz-list { display: grid; gap: 10px; margin: 12px 0 18px; }
+    .quiz-item { display: flex; align-items: flex-start; gap: 10px; background: #FFFFFF; border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+    .quiz-item:hover { border-color: var(--teal); }
+    .quiz-item input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--teal); flex-shrink: 0; }
+    .quiz-result { background: #FFFFFF; border: 1.5px solid var(--teal); border-radius: 14px; padding: 16px 18px; }
+    .quiz-badge { display: inline-block; font-size: 12.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
+    .quiz-badge.up { background: var(--teal-soft); color: #0B6E6C; }
+    .quiz-badge.mid { background: var(--amber-soft); color: #9A5512; }
+    .quiz-badge.down { background: var(--accent-soft); color: #B83322; }
+    .faq-item { border-top: 1px solid var(--border); padding: 14px 0; }
+    .faq-item:first-of-type { border-top: none; padding-top: 4px; }
+    .faq-q { font-weight: 800; margin-bottom: 6px; }
+    @media (max-width: 720px) {
+      .comic-grid, .rule-grid { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge-row">
+      <span class="badge teal">TECHTAEK</span>
+      <span class="badge accent">AI 시대 생존법</span>
+      <span class="badge amber">2026-12-15 기준</span>
+    </div>
+
+    <h1>AI 시대에 어떻게 생존해야 할까 — 《공부의 종말》 14계명에서 추린 현실 생존법 4가지</h1>
+    <p class="subtitle">공부를 그만두라는 책이 아니다. 정답 암기가 끝난 자리에서 AI에 뇌를 뺏길 쪽과 지렛대로 올라탈 쪽을 가르는 4가지 기준</p>
+
+    <div class="tldr">
+      <div class="tldr-label">딱 10초 핵심</div>
+      <ul>
+        <li><strong>책의 진짜 뜻:</strong> 로랑 알렉상드르·올리비에 바보의 《공부의 종말》(부키, 2026년 11월 출간)은 "공부하지 마라"가 아니라 <strong>"외워서 학위 따는 20세기 공부법은 끝났다"</strong>는 경고다.</li>
+        <li><strong>가장 위험한 함정:</strong> AI가 편하다고 생각까지 통째로 넘겨버리는 <strong>인지적 포기</strong>에 빠지면, 지식 격차가 K자처럼 위아래로 확 벌어진다.</li>
+        <li><strong>생존 방향 4가지:</strong> 14계명 중 당장 기준 삼을 핵심은 ① <strong>배우는 법을 배워라</strong> ② <strong>인지적 포기를 거부하라</strong> ③ <strong>허락 대신 성과로 증명하라</strong> ④ <strong>실제적인 존재로 남아라</strong>다.</li>
+      </ul>
+    </div>
+
+    <section class="card">
+      <span class="tag amber">01 · 책을 덮고 남은 찜찜한 질문</span>
+      <h2>이제 진짜 "공부 열심히 해라"는 말이 안 통하는 시대인가?</h2>
+      <p>어제와 오늘에 걸쳐 2026년 11월에 나온 책 <strong>《공부의 종말》</strong>(로랑 알렉상드르·올리비에 바보 저, 부키)을 끝까지 읽었다. 중간쯤 읽을 때부터 머릿속을 떠나지 않은 생각이 하나 있었다. AI 시대가 열리면서 공부를 포기하는 사람과 AI를 끼고 더 빠르게 배우는 사람 사이의 <strong>K자 양극화</strong>가 어마어마하게 벌어지겠다는 것, 그리고 지금처럼 정답 외우기에 매달리는 수능 중심 공부는 갈수록 의미를 잃을 수 있겠다는 위기감이었다.</p>
+      <p>재밌는 건 이 책의 제목만 보면 "어차피 AI가 다 해주니 공부 관둬라"처럼 들리는데, 마지막 4부 4장에 나오는 <strong>'AI 시대, 생존을 위한 14가지 계명'</strong>을 읽어보면 정반대라는 점이다. 공부가 끝난 게 아니라, <strong>졸업장을 따기 위한 암기식 공부가 끝났을 뿐</strong>이다. 저자들은 오히려 지금부터가 평생 배워야 살아남는 진짜 공부의 시작이라고 못 박는다.</p>
+
+      <div class="comic-grid">
+        <figure>
+          <img src="images/01-ai-outsourcing.jpg" alt="벨로키가 책과 노트북을 AI 모니터에 다 넘기고 커피를 마시는 장면" />
+          <figcaption>1컷: "요약해줘, 보고서 써줘, 코드 짜줘." 커피 한 잔 마시는 사이 AI가 숙제를 다 끝내준다. 여기까진 천국 같다.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/02-blank-mind.jpg" alt="회의실에서 질문받자 머릿속이 하얘진 벨로키" />
+          <figcaption>2컷: 그런데 막상 노트북 덮고 "그래서 핵심이 뭐예요?" 한마디 들으면 머릿속 구름이 텅 빈다.</figcaption>
+        </figure>
+      </div>
+
+      <p>이 글에서 어려운 단어는 딱 하나만 기억하면 된다. 바로 책이 반복해서 경고하는 <strong>인지적 포기</strong>다. 거창한 학술 용어가 아니라, <strong>"AI가 나보다 훨씬 빠르고 똑똑하니까 아예 내 머리로 읽고 판단하는 걸 손 놓아버리는 상태"</strong>를 말한다. 내비게이션만 믿고 5년 운전하면 매일 가는 동네 골목도 못 외우는 것과 똑같다. 다만 이번엔 길을 까먹는 게 아니라 생각하는 근육 자체가 굳어버린다.</p>
+
+      <div class="chat-scene">
+        <div class="bubble"><strong>팀장님 (회의실):</strong> 방금 올린 정리본 진짜 깔끔하네요! 그런데 2번 방안 말고 3번으로 가면 어떤 문제가 생기죠?</div>
+        <div class="bubble me"><strong>나 (AI 요약본만 복붙함):</strong> 아, 그 부분은... 잠깐만요, 제 머릿속에서... <em>(테이블 끝 스마트폰을 간절히 쳐다봄)</em></div>
+        <div class="bubble"><strong>팀장님:</strong> 본인이 쓴 거 맞죠? 핵심만 말로 30초만 설명해 주세요.</div>
+        <div class="bubble me"><strong>나:</strong> ...네, 제가 방금 AI가 정리해 준 걸 눈으로 훑긴 했는데... <em>(정적 5초)</em></div>
+      </div>
+
+      <p>남 얘기 같지 않다면 이미 우리 모두가 K자 양극화의 갈림길에 서 있다는 뜻이다. 《공부의 종말》은 마지막 장에 14가지 계명을 쏟아내지만, 그걸 다 외우려고 들면 그것 자체가 옛날식 공부다. AI 시대에 우리가 어디로 나아가야 하는지를 가장 선명하게 보여주는 <strong>핵심 4가지</strong>만 추려보자.</p>
+    </section>
+
+    <section class="card">
+      <span class="tag teal">02 · 14계명에서 추린 현실 생존법 4가지</span>
+      <h2>AI가 초고지능을 공짜로 뿌릴 때, 살아남는 쪽의 4가지 선택</h2>
+      <p>책의 14계명을 가만히 묶어보면 결국 네 가지 질문으로 압축된다. <strong>어떻게 배울 것인가, 어떻게 뇌를 지킬 것인가, 무엇으로 실력을 증명할 것인가, 마지막으로 AI가 절대 흉내 못 내는 인간만의 자리는 어디인가</strong>다.</p>
+
+      <div class="rule-grid">
+        <div class="rule-item">
+          <div class="rule-num">생존법 01 · 제2·4·8·11계명</div>
+          <div class="rule-title">배우는 법을 배워라 (AI를 지식 증폭기로)</div>
+          <p style="font-size:14.5px; margin:0;">지식의 유통기한이 몇 달로 줄어든 시대에는 '무엇을 외웠나'보다 <strong>'모르는 분야를 얼마나 빨리 자기 것으로 만드나'</strong>가 실력이다. AI에게 답만 받아 적으면 바보가 되지만, 내 주머니 속 개인 교사(지식 증폭기)로 세팅해 "내 설명의 빈틈을 지적해 줘"라고 쓰면 학습 속도가 몇 배로 뛴다.</p>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">생존법 02 · 제5·6·7계명</div>
+          <div class="rule-title">인지적 포기를 거부하라</div>
+          <p style="font-size:14.5px; margin:0;">"어차피 AI가 더 잘하는데 내가 왜 고민해?"라는 무력감과 싸워야 한다. 책이 굳이 <strong>역사를 배워라(제6계명)</strong>고 넣은 이유도 같다. 역사적 맥락과 비판적 시선이 없으면, 알고리즘이 매끈하게 포장한 그럴듯한 거짓말을 그대로 삼키게 된다. 기계 전원이 꺼져도 스스로 판단할 힘은 끝까지 쥐고 있어야 한다.</p>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">생존법 03 · 제9·10계명</div>
+          <div class="rule-title">허락을 구하지 말고 성과로 증명하라</div>
+          <p style="font-size:14.5px; margin:0;">저자들은 학위를 '지식 증명서'이자 점점 빛바래는 영수증으로 본다. 자격증이나 조직의 허락을 기다리는 동안 세상은 이미 다음 판으로 넘어간다. 블로그 글이든, 작은 도구든, 직접 실험한 기록이든 <strong>세상에 실제 흔적(제9계명)</strong>을 남기고 결과물로 증명하는 사람이 기회를 가져간다.</p>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">생존법 04 · 제12·13·14계명</div>
+          <div class="rule-title">실제적인 존재로 남아라</div>
+          <p style="font-size:14.5px; margin:0;">화면 속 똑똑한 답변이 공짜가 될수록, 역설적으로 <strong>오프라인에서 얼굴을 맞대고 신뢰를 쌓는 힘</strong>의 몸값이 치솟는다. 나만의 현실 네트워크를 만들고(제12계명), 방향이 흔들릴 때 기준을 잡아줄 실제 멘토를 찾고(제13계명), 끝까지 책임지는 생생한 인간으로 남으라(제14계명)는 주문이다.</p>
+        </div>
+      </div>
+
+      <figure>
+        <img src="images/03-knowledge-amplifier.jpg" alt="벨로키가 노트북의 돋보기 화면을 참고하며 직접 노트에 필기하는 장면" />
+        <figcaption>3컷: AI를 '답안지 복사기'가 아니라 '사고 돋보기(지식 증폭기)'로 돌리는 순간, 공부의 판이 바뀐다.</figcaption>
+      </figure>
+
+      <h3>같은 AI를 쓰는데 왜 누구는 줄고 누구는 커질까?</h3>
+      <p>결국 같은 도구를 손에 쥐고도 매일의 사용 습관 하나가 K자의 위아래를 가른다. 아래 표에서 내 평소 패턴이 왼쪽인지 오른쪽인지 한번 대조해 보자.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>상황</th>
+              <th>K자 아래쪽 (뇌를 외주 주는 쪽)</th>
+              <th>K자 위쪽 (AI를 지렛대로 쓰는 쪽)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>새 개념 공부</strong></td>
+              <td>"3줄로 요약해 줘" 읽고 닫기</td>
+              <td>내 말로 먼저 정리해 보고 AI에게 "틀린 부분 반박해 줘"</td>
+            </tr>
+            <tr class="highlight">
+              <td><strong>업무·프로젝트</strong></td>
+              <td>AI가 준 초안을 그대로 복붙해 제출</td>
+              <td>기준·예외 조건을 먼저 정하고 AI 결과물의 허점을 직접 검수</td>
+            </tr>
+            <tr>
+              <td><strong>실력 증명</strong></td>
+              <td>강의 완강 수, 자격증 목록만 쌓기</td>
+              <td>작은 결과물·실패 기록·시제품을 세상에 공개해 흔적 남기기</td>
+            </tr>
+            <tr>
+              <td><strong>관계·현장</strong></td>
+              <td>화면 속 챗봇하고만 하루 종일 대화</td>
+              <td>실제 사람·동료·멘토와 부딪히며 현장 문제와 신뢰를 쌓기</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="tag accent">03 · 책에서 꼭 걸러 읽어야 할 반론 1가지</span>
+      <h2>잠깐, 제3계명 "코딩을 배우지 마라"는 진짜 그대로 믿어도 될까?</h2>
+      <p>《공부의 종말》 14계명 중 가장 도발적인 문장은 단연 <strong>제3계명 "코딩을 배우지 마라"</strong>다. 저자들의 논리는 명쾌하다. 단순 문법을 외우고 기초 코드를 손으로 짜는 일은 이미 AI가 인간보다 압도적으로 빠르니, 거기에 매달리면 기계와 정면 경쟁하다 도태된다는 것이다.</p>
+      <p>다만 이 문장을 "앞으로 기술이나 코드 구조는 아예 몰라도 된다"로 받아들이면 꽤 위험하다. 현장에서는 AI가 코드를 10초 만에 짜주더라도, <strong>그 코드가 보안 구멍이 있는지, 비용이 폭탄처럼 터지지 않는지, 전체 구조와 맞물리는지 판별할 눈</strong>은 여전히 사람이 갖고 있어야 한다. 영어를 번역기가 다 해주는 시대에도 번역 결과가 엉뚱한 오역인지 알아보는 최소한의 감각은 필요한 것과 같다.</p>
+
+      <div class="callout">
+        <strong>균형 잡힌 해석:</strong> "코딩 문법 암기에 인생을 걸지 마라"는 말은 맞다. 하지만 <strong>문제를 잘게 쪼개고, AI가 만든 결과물의 진위를 검수하는 설계·판단 능력</strong>은 오히려 비개발자까지 챙겨야 할 생존 기술이 됐다.
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="tag green">04 · 10초 생존 자가진단</span>
+      <h2>나는 지금 K자의 어디쯤일까? 직접 눌러서 확인해 보기</h2>
+      <p>최근 일주일 동안 내가 AI와 일하거나 공부한 방식을 떠올리며 해당되는 항목을 체크해 보자. 거창한 결심보다 지금 내 습관 중 딱 하나만 뒤집는 게 훨씬 현실적이다.</p>
+
+      <div class="quiz-box">
+        <div class="quiz-list">
+          <label class="quiz-item">
+            <input type="checkbox" class="q-chk" value="1" />
+            <span><strong>1. 배우는 법:</strong> 이번 주에 AI에게 답만 묻지 않고, 내 생각을 먼저 적은 뒤 "반론이나 빠진 점 알려줘"라고 물어본 적이 있다.</span>
+          </label>
+          <label class="quiz-item">
+            <input type="checkbox" class="q-chk" value="1" />
+            <span><strong>2. 인지 방어:</strong> AI가 정리해 준 내용을 그대로 믿지 않고, 원문이나 공식 출처·숫자를 내 눈으로 한 번 이상 직접 확인했다.</span>
+          </label>
+          <label class="quiz-item">
+            <input type="checkbox" class="q-chk" value="1" />
+            <span><strong>3. 세상의 흔적:</strong> 머릿속 공부로만 끝내지 않고, 글·메모·작은 결과물 중 하나라도 남이 볼 수 있는 형태로 남겼다.</span>
+          </label>
+          <label class="quiz-item">
+            <input type="checkbox" class="q-chk" value="1" />
+            <span><strong>4. 실제 존재:</strong> 이번 주에 화면 속 AI 말고, 실제 사람(동료·지인·멘토·독자)과 생각을 나누고 피드백을 주고받았다.</span>
+          </label>
+        </div>
+
+        <div class="quiz-result" id="quiz-out">
+          <span class="quiz-badge down" id="q-badge">0 / 4점 · 인지적 포기 주의보</span>
+          <div style="font-weight:800; font-size:16.5px; margin-bottom:6px;" id="q-title">AI가 너무 편해서 뇌가 휴가 가는 중일 수 있습니다</div>
+          <p style="font-size:14.5px; color:var(--muted); margin:0;" id="q-desc">오늘 당장 딱 하나만 바꿔보자. AI에게 질문하기 전에 내 예상 답을 1줄이라도 먼저 적어두는 것만으로도 '지식 증폭기' 모드로 넘어갈 수 있다.</p>
+        </div>
+      </div>
+
+      <figure>
+        <img src="images/04-real-footprint.jpg" alt="벨로키가 책상 밖 햇살 아래로 걸어 나오며 발자국을 남기고 사람들에게 인사하는 장면" />
+        <figcaption>4컷: 화면 뒤에서 완벽한 졸업장을 기다리는 대신, 작은 결과물을 들고 현실 세상에 나만의 흔적을 남기는 쪽이 살아남는다.</figcaption>
+      </figure>
+
+      <h3>내가 이 책을 덮으며 정리한 입장</h3>
+      <p>클라우드와 AI 에이전트 실무를 가까이서 지켜보며 느끼는 건, AI가 무서운 이유가 "인간보다 똑똑해서"만은 아니라는 점이다. 진짜 무서운 건 <strong>생각하지 않아도 그럴듯한 결과물이 나오는 달콤한 안락함</strong>이다. 《공부의 종말》이 마지막 14계명으로 던지는 메시지는 결국 하나로 모인다. AI를 멀리하자는 게 아니라, <strong>내가 운전대를 잡은 상태에서 AI를 엔진으로 쓰라</strong>는 것이다.</p>
+      <p>연말이라 내년 공부 계획을 세우는 분이 많을 텐데, 올해는 "무슨 강의 10개 듣기" 대신 <strong>"AI에게 반박받으며 내 글이나 결과물 1개 매주 남기기"</strong>처럼 손에 잡히는 흔적 중심으로 목표를 바꿔보는 걸 권한다. 기계 전원이 꺼져도 남는 건 결국 내가 직접 고민해 본 경험과 세상에 남겨둔 발자취뿐이니까.</p>
+
+      <div class="callout teal">
+        <strong>오늘 바로 바꿀 한 줄:</strong> 다음 번 AI 창을 열 때 "요약해 줘" 대신 <strong>"내가 이해한 핵심은 이거야. 틀린 부분이랑 내가 놓친 반론 1가지만 짚어줘"</strong>라고 한 번만 먼저 던져보자. 그게 K자 위쪽으로 올라타는 첫 버튼이다.
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="tag">자주 묻는 질문 &amp; 출처</span>
+      <div class="faq-item">
+        <div class="faq-q">Q1. 《공부의 종말》은 정말 학교나 대학 공부가 다 쓸모없다고 주장하나요?</div>
+        <p style="font-size:14.5px; color:var(--muted);">단순히 지식을 외워 시험 보고 졸업장을 따는 20세기식 학위 중심 모델의 효력이 끝났다는 뜻입니다. 오히려 평생 배우는 힘(배우는 법을 배우기), 역사적 안목, 비판적 사고, 실행력은 전보다 훨씬 더 중요해진다고 강조합니다.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q2. 14계명을 다 외우고 지켜야 하나요?</div>
+        <p style="font-size:14.5px; color:var(--muted);">아닙니다. 14개 항목이 크게 ① AI를 학습 지렛대로 쓰기 ② 인지적 포기 거부 ③ 실행·성과로 증명 ④ 현실의 인간적 존재감 유지라는 4개 축으로 묶입니다. 이 4가지 중 지금 내게 가장 약한 축 1개부터 습관으로 바꾸면 충분합니다.</p>
+      </div>
+      <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+      <ul style="margin:0; padding-left:20px; font-size:14px; color:var(--muted);">
+        <li>기준일: 2026년 12월 15일 (KST)</li>
+        <li>도서 출처: 로랑 알렉상드르·올리비에 바보, 조민영 역, 《공부의 종말》, 부키, 2026년 11월 11일 출간 (ISBN 9791175780590, 제4부 제4장 「AI 시대, 생존을 위한 14가지 계명」)</li>
+        <li>독서 기록 근거: 2026-12-14~15 완독 노트 (<code>02.Areas/review/contents/261214_책_공부의 종말.md</code>)</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const checks = Array.from(document.querySelectorAll('.q-chk'));
+    const badge = document.getElementById('q-badge');
+    const title = document.getElementById('q-title');
+    const desc = document.getElementById('q-desc');
+
+    const states = [
+      {
+        cls: 'down',
+        b: '0 / 4점 · 인지적 포기 주의보',
+        t: 'AI가 너무 편해서 뇌가 휴가 가는 중일 수 있습니다',
+        d: '오늘 당장 딱 하나만 바꿔보자. AI에게 질문하기 전에 내 예상 답을 1줄이라도 먼저 적어두는 것만으로도 "지식 증폭기" 모드로 넘어갈 수 있다.'
+      },
+      {
+        cls: 'down',
+        b: '1 / 4점 · 워밍업 단계',
+        t: '도구는 쓰고 있지만 아직 운전대가 AI 쪽에 가깝습니다',
+        d: '체크되지 않은 3개 중 가장 쉬운 것부터 고르자. AI 답변의 출처나 숫자를 내 눈으로 1번만 확인하는 습관이 방패의 시작이다.'
+      },
+      {
+        cls: 'mid',
+        b: '2 / 4점 · K자 갈림길',
+        t: '방향은 잡았는데 세상에 남기는 흔적이 부족할 수 있습니다',
+        d: '머릿속 이해와 실제 결과물 사이엔 큰 벽이 있다. 이번 주에 배운 것 딱 1가지를 짧은 메모나 글로 공개해 흔적을 남겨보자.'
+      },
+      {
+        cls: 'up',
+        b: '3 / 4점 · K자 위쪽 진입 중',
+        t: 'AI를 지식 증폭기로 꽤 잘 다루고 있습니다',
+        d: '빠진 1칸만 채우면 탄탄하다. 특히 화면 밖에서 실제 사람·동료와 피드백을 주고받는 루틴을 지키면 AI가 대체할 수 없는 자리가 굳어진다.'
+      },
+      {
+        cls: 'up',
+        b: '4 / 4점 · 평생 학습자 (K자 위쪽)',
+        t: '기계 전원이 꺼져도 스스로 판단하고 증명하는 상태입니다',
+        d: '지금 리듬이 《공부의 종말》 14계명이 말하는 이상적인 생존 루프다. 이 과정을 기록으로 남겨두면 그 자체가 가장 강력한 포트폴리오가 된다.'
+      }
+    ];
+
+    function updateQuiz() {
+      const score = checks.filter(c => c.checked).length;
+      const s = states[score];
+      badge.className = 'quiz-badge ' + s.cls;
+      badge.textContent = s.b;
+      title.textContent = s.t;
+      desc.textContent = s.d;
+    }
+    checks.forEach(c => c.addEventListener('change', updateQuiz));
+    updateQuiz();
+  </script>
+</body>
+</html>
